@@ -64,6 +64,22 @@ class Session:
     def create_run(self, planned_round=1, retry_of_run_id=None, acceptance=None):
         if any(r["state"] not in ("FINISHED", "AWAITING_OPERATOR", "ERROR") for r in self.data["runs"]):
             raise RuntimeError("An active attempt must not be resumed")
+        if self.data["runs"]:
+            previous = self.data["runs"][-1]
+            if not isinstance(acceptance, dict) or acceptance.get("previous_run_id") != previous["run_id"] or acceptance.get("decision") not in ("continue", "retry"):
+                raise ValueError("A recorded operator decision is required for another run")
+            if acceptance["decision"] == "retry" and (retry_of_run_id != previous["run_id"] or planned_round != previous["planned_round"]):
+                raise ValueError("Retry must use a new run ID for the same planned round")
+            if acceptance["decision"] == "continue" and (retry_of_run_id is not None or planned_round != previous["planned_round"] + 1):
+                raise ValueError("Continue must advance to the next planned round")
+            log = self.path / "runs" / previous["run_id"] / "events.jsonl"
+            if not any(json.loads(line).get("record_seq") == acceptance.get("event_record_seq") and
+                       json.loads(line).get("event_type") == "operator_decision" and
+                       json.loads(line).get("details", {}).get("decision") == acceptance["decision"]
+                       for line in log.read_text().splitlines()):
+                raise ValueError("Operator acceptance must be recorded in the previous run")
+        elif acceptance is not None or retry_of_run_id is not None or planned_round != 1:
+            raise ValueError("Invalid initial attempt")
         rid = str(uuid.uuid4())
         c, route = self.config["condition"], self.config["route"]
         condition = {**c, "map_file": route["map_file"], "route_version": route["route_version"],

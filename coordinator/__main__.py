@@ -25,9 +25,9 @@ def main():
         if affected:
             print("Interrupted attempt(s) marked technical_failure; robot and app state are unknown:", *affected)
             print("Verify robot stop and scanner state manually before any new attempt.")
-        if len(session.data["runs"]) >= config["planned_rounds"] and not affected:
-            raise SystemExit("Planned rounds already reached.")
         previous = session.data["runs"][-1] if session.data["runs"] else None
+        if previous and previous["outcome"] != "technical_failure" and previous["planned_round"] >= config["planned_rounds"]:
+            raise SystemExit("Planned rounds already reached.")
         decision = "retry" if previous and previous["outcome"] == "technical_failure" else "continue"
     else:
         session = Session(config)
@@ -49,7 +49,9 @@ def main():
                                 "checks": "confirmed manually"})
         acceptance = {"previous_run_id": previous["run_id"], "decision": decision,
                       "accepted_at_utc": utc_now(), "event_record_seq": accepted["record_seq"]}
-    store = session.create_run(retry_of_run_id=previous["run_id"] if decision == "retry" else None,
+    planned_round = (previous["planned_round"] if decision == "retry" else previous["planned_round"] + 1) if previous else 1
+    store = session.create_run(planned_round=planned_round,
+                               retry_of_run_id=previous["run_id"] if decision == "retry" else None,
                                acceptance=acceptance)
     store.event("operator_decision", "operator", {"decision": decision or "start",
                 "previous_run_id": previous["run_id"] if previous else None,

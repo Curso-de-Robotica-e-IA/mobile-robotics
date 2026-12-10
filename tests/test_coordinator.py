@@ -116,7 +116,15 @@ class CoordinatorTests(unittest.TestCase):
         self.assertEqual(old["outcome"], "technical_failure")
         self.assertEqual(old["ble"]["csv_status"], "unknown")
         self.assertEqual(old["coordinator_state"], "AWAITING_OPERATOR")
-        new = recovered.create_run(retry_of_run_id=old["run_id"])
+        with self.assertRaises(ValueError):
+            recovered.create_run(retry_of_run_id=old["run_id"])
+        from coordinator.storage import Run, utc_now
+        prior = Run(recovered, old)
+        decision = prior.event("operator_decision", "operator",
+                               {"decision": "retry", "previous_run_id": old["run_id"]})
+        acceptance = {"previous_run_id": old["run_id"], "decision": "retry",
+                      "event_record_seq": decision["record_seq"], "accepted_at_utc": utc_now()}
+        new = recovered.create_run(retry_of_run_id=old["run_id"], acceptance=acceptance)
         self.assertNotEqual(new.manifest["run_id"], old["run_id"])
         self.assertEqual(new.manifest["retry_of_run_id"], old["run_id"])
 
@@ -141,7 +149,7 @@ class CoordinatorTests(unittest.TestCase):
         restored.recover()
         lines = (self.run.path / "events.jsonl").read_text().splitlines()
         self.assertTrue(all(json.loads(line) for line in lines))
-        self.assertNotIn("999", lines[-1])
+        self.assertNotIn(999, [json.loads(line)["record_seq"] for line in lines])
 
     def test_configuration_rejects_incompatible_mode(self):
         path = Path(self.tmp.name) / "bad.json"
