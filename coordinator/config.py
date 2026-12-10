@@ -6,7 +6,7 @@ from pathlib import Path
 
 def load_config(path):
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
-    required = ("phase", "condition", "planned_rounds", "route", "versions", "output_dir")
+    required = ("phase", "condition", "planned_rounds", "route", "safety", "versions", "output_dir")
     for key in required:
         if key not in raw:
             raise ValueError(f"Missing configuration field: {key}")
@@ -40,6 +40,14 @@ def load_config(path):
             not isinstance(v, (int, float)) or not math.isfinite(v) for v in pose.values()
         ):
             raise ValueError(f"Invalid {name} pose")
+    safety = raw["safety"]
+    for key in ("stop_linear_mps", "stop_angular_rps", "stop_window_s",
+                "stop_min_samples", "max_odom_age_s", "stop_timeout_s", "heartbeat_timeout_s"):
+        value = safety.get(key)
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value) or value <= 0:
+            raise ValueError(f"Invalid safety parameter: {key}")
+    if type(safety["stop_min_samples"]) is not int:
+        raise ValueError("stop_min_samples must be an integer")
     for key in ("app_version", "nav_config_id"):
         if not isinstance(raw["versions"].get(key), str) or not raw["versions"][key]:
             raise ValueError(f"Missing version: {key}")

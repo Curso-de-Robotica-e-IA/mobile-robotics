@@ -16,7 +16,7 @@ The M1 route gate sets `ready_for_navigation=true` after a valid first reading a
 
 ## Run
 
-From the repository root, copy `config/jserd_m1.example.json` and set the phone pair, roles, mode, interval, versions, output path, and route metadata. The reference poses are copied from `scripts/collection/nav_3points.py` for later verification on the actual map; no pose is used for movement in M1. `payload_bytes` is required only in transfer mode. Its fit in the negotiated MTU must be checked on the real app.
+From the repository root, copy `config/jserd_m1.example.json` and set the phone pair, roles, mode, interval, versions, output path, and route metadata. The reference poses are copied from `scripts/collection/nav_3points.py` for later verification on the actual map; no pose is used for movement in M1. `payload_bytes` is required only in transfer mode. Its fit in the negotiated MTU must be checked on the real app. The safety thresholds in the example are M2 placeholders and are never used to authorize M1 motion.
 
 For a local dry run on any machine with Python 3.10+:
 
