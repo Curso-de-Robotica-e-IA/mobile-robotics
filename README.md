@@ -1,5 +1,9 @@
 # Mobile Robotics Navigation Experiments (CBSoft Edition)
 
+## JSERD extension: stopped-robot coordinator M1
+
+The new coordinator uses WirelessMetricsCollector over ROS 2/rosbridge and is separate from the historical nRF Connect/ADB procedure below. See [M1 setup and limits](docs/jserd-coordinator-m1.md). The Android remote interface and physical robot safety are not yet validated.
+
 Repositório de experimentos de navegação autônoma com **TurtleBot 4 + ROS 2/Nav2**, com coleta simultânea de métricas de conectividade wireless (Bluetooth/BLE) em ambientes indoor controlados. Projeto desenvolvido no CRIAR - Centro de Informática (CIn/UFPE) como parte da linha de pesquisa em robótica móvel e sistemas cyber-físicos.
 
 ## Visão Geral
