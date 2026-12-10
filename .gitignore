@@ -29,3 +29,13 @@ Thumbs.db
 
 # Resultados (muito grandes para Git)
 results/
+# Agent work and test caches
+.agents/
+.codex/
+.agent/
+.pytest_cache/
+.coverage
+*.swp
+*.tmp
+# JSERD raw sessions
+jserd/protocol_v1/

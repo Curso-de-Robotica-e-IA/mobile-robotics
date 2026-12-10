@@ -30,7 +30,8 @@ RUN apt update && apt install -y ros-humble-turtlebot4-description \
                                  ros-humble-turtlebot4-navigation \
                                  ros-humble-turtlebot4-node \
                                  ros-humble-teleop-twist-keyboard \
-                                 ros-dev-tools
+                                 ros-dev-tools \
+                                 ros-humble-rosbridge-server
                                  
            
 # Ignition Gazebo

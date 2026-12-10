@@ -1,0 +1,41 @@
+{
+  "phase": "pilot",
+  "condition": {
+    "platform": "robot",
+    "pair_id": "PAIR01",
+    "scanner_id": "PHONE_A",
+    "advertiser_id": "PHONE_B",
+    "mode": "rssi_phy",
+    "interval_ms": 250,
+    "payload_bytes": null
+  },
+  "planned_rounds": 1,
+  "route": {
+    "map_file": "hall_cin_v4.yaml",
+    "route_version": "reference-unverified",
+    "speed_target_mps": 0.25,
+    "START": {
+      "x": 1.0216323137283325,
+      "y": 16.61626625061035,
+      "z_orient": 0,
+      "w_orient": 1
+    },
+    "MIDPOINT": {
+      "x": -2.5490856170654297,
+      "y": -47.34372329711914,
+      "z_orient": 0,
+      "w_orient": 1
+    },
+    "FINAL_GOAL": {
+      "x": -33.71685791015625,
+      "y": -47.11880874633789,
+      "z_orient": 0,
+      "w_orient": 1
+    }
+  },
+  "versions": {
+    "app_version": "unknown",
+    "nav_config_id": "unknown"
+  },
+  "output_dir": "./data/raw"
+}

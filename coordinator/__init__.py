@@ -1,0 +1,1 @@
+"""JSERD stopped-robot coordinator (M1)."""
