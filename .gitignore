@@ -29,3 +29,12 @@ Thumbs.db
 
 # Resultados (muito grandes para Git)
 results/
+data/multi-tb/
+
+# Config Files (Google Drive)
+config/
+
+# Generated multi-robot outputs and local environment
+logs/
+multi_robot_orchestration/logs/
+.venv/

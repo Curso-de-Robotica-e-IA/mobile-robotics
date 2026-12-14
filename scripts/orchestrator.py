@@ -39,15 +39,15 @@ ROBOT_CONFIGS = [
         'name': 'tb1',
         'cmd_topic': '/tb1/cmd_vel',
         'odom_topic': '/tb1/odom',
-        'target_distance': 1.0,   # metros
-        'speed': 0.1,            # m/s
+        'target_distance': 2.0,   # metros
+        'speed': 0.2,            # m/s
     },
     {
         'name': 'tb2',
         'cmd_topic': '/tb2/cmd_vel',
         'odom_topic': '/tb2/odom',
-        'target_distance': 1.0,   # metros
-        'speed': 0.1,            # m/s
+        'target_distance': 2.0,   # metros
+        'speed': 0.2,            # m/s
     },
 ]
 
@@ -60,7 +60,7 @@ SEPARATION_LOG_PERIOD = 1.0  # loga afastamento entre robôs a cada 1s
 # ----------------------------------------------------------------------
 CSV_LOG_ENABLED = True
 CSV_LOG_DIR = os.path.expanduser('/logs')  
-CSV_LOG_RATE_HZ = 10.0                  # taxa de gravação (<= 1/CONTROL_PERIOD)
+CSV_LOG_RATE_HZ = 20.0                  # taxa de gravação (<= 1/CONTROL_PERIOD)
 
 
 class RobotMission:
